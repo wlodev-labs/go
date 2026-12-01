@@ -7,7 +7,7 @@ description: House conventions for every wlodev Go service (std-http + oapi-code
 
 Every wlodev Go service has the same shape. Follow these rules so all projects look as if one person wrote them. If the code in the current project contradicts a rule, match the project and point out the difference to the user. Do not "fix" it silently.
 
-Describes `github.com/wlodev-labs/go` **≥ v0.5.0** (`SliceToGroupMap` and `SliceToGroupResponseMap` require the first release after v0.4.1) and `oapi-codegen/v2` **v2.8.x** (std-http + strict).
+Describes `github.com/wlodev-labs/go` **≥ v0.5.2** (`SliceToGroupMap` and `SliceToGroupResponseMap` require ≥ v0.5.0, the `env` package requires ≥ v0.5.2) and `oapi-codegen/v2` **v2.8.x** (std-http + strict).
 
 ## Routing: read the reference before you touch the area
 
@@ -20,9 +20,9 @@ Describes `github.com/wlodev-labs/go` **≥ v0.5.0** (`SliceToGroupMap` and `Sli
 | Migrations, dbmodels, queries, transactions | [references/database.md](references/database.md) |
 | Response includes related rows (children, a join table, many-to-one lookups) | [references/related-data.md](references/related-data.md) |
 | New external client or domain service in `services/` | [references/services.md](references/services.md) |
-| `utils/`: env, error responses, public IDs, validation | [references/utils.md](references/utils.md) |
+| `utils/`: error responses, public IDs, validation | [references/utils.md](references/utils.md) |
 | Naming, Params structs, errors, logging, comments | [references/style.md](references/style.md) |
-| Any `wlodev-labs/go` helper (`postgres`, `pagination`, `ptr`, `publicid`, `zerolog`) | [references/lib.md](references/lib.md) |
+| Any `wlodev-labs/go` helper (`postgres`, `pagination`, `ptr`, `publicid`, `env`, `zerolog`) | [references/lib.md](references/lib.md) |
 
 Complete, consistent example files for a `widgets` domain are in [examples/](examples/). Copy their shape.
 

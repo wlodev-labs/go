@@ -80,6 +80,15 @@ ok := publicid.Validate(id, publicid.AlphabetNumbersCharactersWithUppercase, pub
 ## `ptr`
 `ptr.Bool`, `ptr.String`, `ptr.Int`, `ptr.Time`. Each returns a pointer to a copy.
 
+## `env`
+```go
+import "github.com/wlodev-labs/go/env"
+
+env.GetEnvironment() env.DeploymentEnvironment // reads APP_ENV (≥ v0.5.2)
+// env.DeploymentEnvironmentDevelopment, env.DeploymentEnvironmentProduction
+```
+Only `APP_ENV=development` returns development. A missing, empty or unknown value is **production** (fail safe). Don't copy this into a project's `utils/`.
+
 ## `zerolog`
 ```go
 import (

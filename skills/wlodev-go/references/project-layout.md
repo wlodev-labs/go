@@ -29,7 +29,7 @@ The Go module name is short and local (`module api`), so imports look like `api/
 │   ├── dbmodels/<domain>_dbmodels.go
 │   └── queries/{queries.go,<domain>_queries.go}
 ├── services/<name>/                # external clients + domain services (see services.md)
-├── utils/                          # env.go, errors.go, requests.go, validate/ (public IDs: wlodev-labs/go/publicid)
+├── utils/                          # errors.go, requests.go, validate/ (public IDs: wlodev-labs/go/publicid)
 ├── scripts/openapi/generate/       # generate.go + templates/strict/strict-interface.tmpl
 ├── makefile                        # dev, openapi, openapi.bundle, openapi.generate
 ├── redocly.yaml
@@ -43,7 +43,7 @@ The Go module name is short and local (`module api`), so imports look like `api/
 - The shared zerolog package is aliased `wlodevzerolog` next to `github.com/rs/zerolog`.
 
 ## `cmd/api/main.go` wiring order
-1. `zerolog.ErrorStackMarshaler = wlodevzerolog.ErrorStackMarshaler`, then `logger := wlodevzerolog.New(utils.GetEnvironment() == utils.DeploymentEnvironmentDevelopment)`
+1. `zerolog.ErrorStackMarshaler = wlodevzerolog.ErrorStackMarshaler`, then `logger := wlodevzerolog.New(env.GetEnvironment() == env.DeploymentEnvironmentDevelopment)`
 2. `db, err := postgresdb.New(ctx)`
 3. External clients (`supabaseinternal.New()`, ...), then domain services (`calendar.New(logger, db)`)
 4. `paginationClient := pagination.New(20, 1, 100)`. These values must match `common/parameters/pagination-parameters.yml` (default 20, min 1, max 100).

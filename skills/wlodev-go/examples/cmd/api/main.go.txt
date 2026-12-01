@@ -12,6 +12,7 @@ import (
 
 	_ "github.com/joho/godotenv/autoload"
 	"github.com/rs/zerolog"
+	"github.com/wlodev-labs/go/env"
 	"github.com/wlodev-labs/go/pagination"
 	wlodevzerolog "github.com/wlodev-labs/go/zerolog"
 )
@@ -28,7 +29,7 @@ type Server struct {
 func main() {
 	// Must be set before the first log call, otherwise .Err(err) has no stack.
 	zerolog.ErrorStackMarshaler = wlodevzerolog.ErrorStackMarshaler
-	logger := wlodevzerolog.New(utils.GetEnvironment() == utils.DeploymentEnvironmentDevelopment)
+	logger := wlodevzerolog.New(env.GetEnvironment() == env.DeploymentEnvironmentDevelopment)
 
 	ctx := context.Background()
 

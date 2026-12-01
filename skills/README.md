@@ -7,7 +7,7 @@ This directory ships **one** skill, `wlodev-go`. It covers everything a wlodev G
 - handlers, the database layer (goose, sqlx, dbmodels, queries), services and utils
 - loading related data without JOINs (batch `…ByIDs` queries + shared loaders)
 - Go writing style
-- how to use this library (`postgres`, `pagination`, `ptr`, `publicid`, `zerolog`)
+- how to use this library (`postgres`, `pagination`, `ptr`, `publicid`, `env`, `zerolog`)
 
 There is a single skill on purpose: a project can't install only half the rules and drift.
 

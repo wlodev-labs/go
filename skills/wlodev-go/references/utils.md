@@ -2,19 +2,8 @@
 
 Project-local helpers that are shared across packages. Check here, and in the shared lib (`lib.md`), before writing a new helper. If a helper is generic enough for every project, suggest moving it into `github.com/wlodev-labs/go`.
 
-## `utils/env.go`
-```go
-type DeploymentEnvironment string
-
-const (
-    DeploymentEnvironmentDevelopment DeploymentEnvironment = "development"
-    DeploymentEnvironmentProduction  DeploymentEnvironment = "production"
-)
-
-// GetEnvironment reads APP_ENV; anything unknown or missing is production.
-func GetEnvironment() DeploymentEnvironment
-```
-Fail safe: a missing `APP_ENV` means **production**.
+## Deployment environment
+Not a project helper: use `env.GetEnvironment()` from `github.com/wlodev-labs/go/env` (see [lib.md](lib.md)). A missing `APP_ENV` means **production**.
 
 ## `utils/errors.go`
 - `CriticalAuthenticationPass` is the log message for "handler reached without auth context". It always means a spec `security` mistake (quirk 10).

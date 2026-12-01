@@ -8,6 +8,7 @@ Shared Go utilities for wlodev services:
 | `pagination` | Time-based cursor pagination (`since` / `until` / `limit`) |
 | `ptr` | Pointer helpers |
 | `publicid` | Public nanoid identifiers (`New`, `Validate`, sizes 12/32/64) |
+| `env` | Deployment environment from `APP_ENV` (`GetEnvironment`, defaults to production) |
 | `zerolog` | Logger setup + cockroachdb stack marshaler |
 
 ```sh
